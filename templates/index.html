@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Главная | Кофейня "Кофе и Книги"{% endblock %}
+
+{% block content %}
+<div class="text-center mb-4">
+  <h2>Добро пожаловать в <span style="font-family:'Playfair Display', serif;">Кофейня "Кофе и Книги"</span>!</h2>
+  <p class="text-muted">Уютная кофейня, где аромат свежего кофе встречается с шелестом страниц любимых книг.</p>
+</div>
+
+<div class="products-grid">
+  <div class="card product-card" data-id="latte" data-name="Латте" data-price="160" data-image="{% static 'images/coffee_latte.png' %}">
+    <img src="{% static 'images/coffee_latte.png' %}" alt="Латте">
+    <div class="card-title">Латте</div>
+    <div class="card-desc">Нежный латте с бархатистой пенкой и нотками карамели — идеален для утреннего настроения.</div>
+    <span class="badge-price">160 ₽</span>
+    <button class="btn btn-coffee btn-add">Купить</button>
+  </div>
+
+  <div class="card product-card" data-id="ambience" data-name="Уютная атмосфера" data-price="0" data-image="{% static 'images/coffee_shop.png' %}">
+    <img src="{% static 'images/coffee_shop.png' %}" alt="Интерьер">
+    <div class="card-title">Уютная атмосфера</div>
+    <div class="card-desc">Тёплые лампы, полки с книгами и тихая музыка — приходите остаться подольше.</div>
+    <span class="badge-price">—</span>
+    <button class="btn btn-coffee btn-add">В меню</button>
+  </div>
+
+  <div class="card product-card" data-id="cheesecake" data-name="Чизкейк" data-price="200" data-image="{% static 'images/cheesecake.png' %}">
+    <img src="{% static 'images/cheesecake.png' %}" alt="Чизкейк">
+    <div class="card-title">Чизкейк</div>
+    <div class="card-desc">Домашний чизкейк — нежность и сливочная текстура, отлично с латте.</div>
+    <span class="badge-price">200 ₽</span>
+    <button class="btn btn-coffee btn-add">Купить</button>
+  </div>
+</div>
+{% endblock %}

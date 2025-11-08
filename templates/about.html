@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}О нас{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-center my-5">
+  <div class="card shadow-sm p-4" style="max-width:700px; width:100%; border-radius:12px;">
+    <h2 class="text-center mb-3">О нашей кофейне</h2>
+    <p class="text-center text-muted mb-4">
+      Мы создали “Кофе и Книги” как место, где можно насладиться вкусом жизни. <br>
+      Каждый наш напиток приготовлен с любовью, а каждая книга ждёт своего читателя.
+    </p>
+    <div class="text-center mb-4">
+      <img src="https://cdn-icons-png.flaticon.com/512/1030/1030319.png" 
+           width="120" class="rounded shadow-sm">
+    </div>
+    <hr class="my-4">
+    <h5 class="text-center mb-3">Следите за нами в соцсетях</h5>
+    <div class="d-flex justify-content-center gap-4">
+      <a href="https://www.facebook.com/coffeebooks" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" width="32">
+      </a>
+      <a href="https://www.instagram.com/coffeebooks" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" width="32">
+      </a>
+      <a href="https://t.me/coffeebooks" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" width="32">
+      </a>
+      <a href="https://vk.com/coffeebooks" target="_blank">
+        <img src="https://cdn-icons-png.flaticon.com/512/145/145813.png" width="32">
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

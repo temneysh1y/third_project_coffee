@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Меню | Кофейня{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Меню кофейни</h2>
+
+<div class="products-grid">
+  <!-- Латте -->
+  <div class="card product-card" data-id="latte" data-name="Латте" data-price="160" data-image="{% static 'images/coffee_latte.png' %}">
+    <img src="{% static 'images/coffee_latte.png' %}" alt="Латте">
+    <div class="card-title">Латте</div>
+    <div class="card-desc">Нежный латте с бархатистой пенкой.</div>
+    <span class="badge-price">160 ₽</span>
+    <button class="btn btn-coffee btn-add">Купить</button>
+  </div>
+
+  <!-- Эспрессо -->
+  <div class="card product-card" data-id="espresso" data-name="Эспрессо" data-price="120" data-image="{% static 'images/coffee_espresso.png' %}">
+    <img src="{% static 'images/coffee_espresso.png' %}" alt="Эспрессо">
+    <div class="card-title">Эспрессо</div>
+    <div class="card-desc">Крепкий и ароматный. Классический вкус</div>
+    <span class="badge-price">120 ₽</span>
+    <button class="btn btn-coffee btn-add">Купить</button>
+  </div>
+
+  <!-- Капучино -->
+  <div class="card product-card" data-id="capp" data-name="Капучино" data-price="150" data-image="{% static 'images/coffee_capp.png' %}">
+    <img src="{% static 'images/coffee_capp.png' %}" alt="Капучино">
+    <div class="card-title">Капучино</div>
+    <div class="card-desc">Идеальный капучино с кремовой пенкой.</div>
+    <span class="badge-price">150 ₽</span>
+    <button class="btn btn-coffee btn-add">Купить</button>
+  </div>
+
+  <!-- Американо -->
+  <div class="card product-card" data-id="americano" data-name="Американо" data-price="130" data-image="{% static 'images/coffee_americano.png' %}">
+    <img src="{% static 'images/coffee_americano.png' %}" alt="Американо">
+    <div class="card-title">Американо</div>
+    <div class="card-desc">Классический бодрящий американо.</div>
+    <span class="badge-price">130 ₽</span>
+    <button class="btn btn-coffee btn-add">Купить</button>
+  </div>
+
+  <!-- Чизкейк -->
+  <div class="card product-card" data-id="cheesecake" data-name="Чизкейк" data-price="200" data-image="{% static 'images/cheesecake.png' %}">
+    <img src="{% static 'images/cheesecake.png' %}" alt="Чизкейк">
+    <div class="card-title">Чизкейк</div>
+    <div class="card-desc">Домашний чизкейк к кофе.</div>
+    <span class="badge-price">200 ₽</span>
+    <button class="btn btn-coffee btn-add">Купить</button>
+  </div>
+</div>
+{% endblock %}
