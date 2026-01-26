@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<h2>Личный кабинет</h2>
+
+<div class="row gy-4">
+  <div class="col-md-8">
+    <h4 class="mt-4">Мои заказы</h4>
+    {% for o in orders %}
+      <div class="card p-3 mb-3">
+        <div class="d-flex justify-content-between">
+          <div>Заказ #{{ o.id }} — {{ o.created_at }}</div>
+          <div class="badge bg-secondary">{{ o.get_status_display }}</div>
+        </div>
+        <div class="mt-2">
+          {% for it in o.items.all %}
+            <div>{{ it.product.name if it.product else "Товар" }} × {{ it.qty }} — {{ it.line_total }} ₽</div>
+          {% endfor %}
+        </div>
+        <div class="mt-2">Итого: <strong>{{ o.total }} ₽</strong></div>
+        <div class="small text-muted">Баллы использовано: {{ o.used_points }}; начислено: {{ o.earned_points }}</div>
+      </div>
+    {% empty %}
+      <p class="text-muted">У вас ещё нет заказов.</p>
+    {% endfor %}
+  </div>
+
+  <div class="col-md-4">
+    <h4>Профиль и лояльность</h4>
+    <div class="card p-3 mb-3">
+      <div><strong>Пользователь:</strong> {{ request.user.username }}</div>
+      <div><strong>Email:</strong> {{ request.user.email }}</div>
+      <div class="mt-2"><strong>Баллы:</strong> {{ request.user.profile.points }}</div>
+      <div><strong>Уровень:</strong> {{ request.user.profile.get_tier_display }}</div>
+      <div class="mt-2">
+        <a class="btn btn-sm btn-outline-secondary" href="{% url 'logout' %}">Выйти</a>
+      </div>
+    </div>
+
+    <h5>Мои отзывы</h5>
+    {% for r in reviews %}
+      <div class="border p-2 mb-2">
+        <div><strong>{{ r.product.name }}</strong> — {{ r.rating }}/5</div>
+        <div class="small text-muted">{{ r.created_at }}</div>
+        <div>{{ r.text }}</div>
+      </div>
+    {% empty %}
+      <p class="text-muted">Пока нет отзывов.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

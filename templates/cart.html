@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Корзина | Кофейня{% endblock %}
+
+{% block content %}
+<h2 class="mb-4">Ваша корзина</h2>
+
+{% if items %}
+  <div class="list-group mb-4">
+    {% for item in items %}
+      <div class="list-group-item d-flex align-items-center justify-content-between">
+        <div style="width:64px; flex:0 0 64px;">
+          {% if item.image_url %}
+            <img src="{{ item.image_url }}" alt="{{ item.name }}" style="width:64px; height:64px; object-fit:cover; border-radius:8px;">
+          {% else %}
+            <img src="{% static 'images/default_product.png' %}" alt="Товар" style="width:64px; height:64px; object-fit:cover; border-radius:8px;">
+          {% endif %}
+        </div>
+
+        <div class="ms-3 flex-grow-1">
+          <h6 class="mb-0">{{ item.name }}</h6>
+          <small class="text-muted">{{ item.price }} ₽ × {{ item.qty }}</small>
+        </div>
+
+        <div class="text-end">
+          <div class="fw-bold">{{ item.line_total }} ₽</div>
+          <div class="mt-2">
+            <a href="{% url 'cart_remove' item.slug %}" class="btn btn-sm btn-outline-danger">Удалить</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="card shadow-sm mb-4 p-4" style="border-radius:12px;">
+    <h4 class="mb-3">Доставка </h4>
+    <form method="post" action="{% url 'checkout_delivery' %}">
+      {% csrf_token %}
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">Имя получателя</label>
+          <input type="text" name="customer_name" class="form-control" required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Телефон</label>
+          <input type="text" name="phone" class="form-control" placeholder="+7 (___) ___-__-__" required>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Адрес доставки</label>
+          <input type="text" name="address" class="form-control" placeholder="Город, улица, дом, кв." required>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Способ получения</label>
+          <select name="delivery_type" id="deliveryType" class="form-select" required>
+            <option value="pickup">Самовывоз</option>
+            <option value="courier" selected>Курьер</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">Примерное время</label>
+          <div id="deliveryTime" class="form-control-plaintext text-muted">45–60 минут (курьер)</div>
+        </div>
+        <div class="col-12">
+          <label class="form-label">Комментарий</label>
+          <textarea name="comment" class="form-control" rows="2"></textarea>
+        </div>
+
+        <div class="col-12 text-end">
+          <button type="submit" class="btn btn-dark">Оформить с доставкой</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div class="cart-footer"
+       style="position:sticky; bottom:0; background:var(--paper);
+              padding:12px; border-top:1px solid rgba(0,0,0,.04);
+              display:flex; align-items:center; justify-content:space-between;">
+    <div>
+      {% if discount %}
+        <small class="text-muted">Скидка: {{ discount }}%</small><br>
+      {% endif %}
+      <strong>Итого: {{ total }} ₽</strong>
+    </div>
+    <div>
+      <a href="{% url 'checkout' %}" class="btn btn-coffee">Оформить заказ</a>
+    </div>
+  </div>
+
+{% else %}
+  <p>Корзина пуста.</p>
+{% endif %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const typeSel = document.getElementById('deliveryType');
+  const timeBox = document.getElementById('deliveryTime');
+
+  function updateTime(){
+    if(typeSel.value === 'pickup'){
+      timeBox.textContent = "Готово через 20–30 минут (самовывоз)";
+    } else {
+      timeBox.textContent = "Примерное время доставки: 45–60 минут";
+    }
+  }
+
+  if(typeSel){
+    typeSel.addEventListener('change', updateTime);
+    updateTime();
+  }
+});
+</script>
+
+{% endblock %}

@@ -1,37 +1,143 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Главная | Кофейня "Кофе и Книги"{% endblock %}
+{% block title %}Главная | Кофейня{% endblock %}
 
 {% block content %}
+
+<!-- Общий заголовок -->
 <div class="text-center mb-4">
-  <h2>Добро пожаловать в <span style="font-family:'Playfair Display', serif;">Кофейня "Кофе и Книги"</span>!</h2>
-  <p class="text-muted">Уютная кофейня, где аромат свежего кофе встречается с шелестом страниц любимых книг.</p>
+    <h1>Кофейня "Кофе и Книги"</h1>
+    <p class="text-muted">Уютная кофейня, где аромат свежего кофе встречается с шелестом страниц.</p>
 </div>
 
-<div class="products-grid">
-  <div class="card product-card" data-id="latte" data-name="Латте" data-price="160" data-image="{% static 'images/coffee_latte.png' %}">
-    <img src="{% static 'images/coffee_latte.png' %}" alt="Латте">
-    <div class="card-title">Латте</div>
-    <div class="card-desc">Нежный латте с бархатистой пенкой и нотками карамели — идеален для утреннего настроения.</div>
-    <span class="badge-price">160 ₽</span>
-    <button class="btn btn-coffee btn-add">Купить</button>
-  </div>
+<!-- 2 колонки -->
+<div class="row">
 
-  <div class="card product-card" data-id="ambience" data-name="Уютная атмосфера" data-price="0" data-image="{% static 'images/coffee_shop.png' %}">
-    <img src="{% static 'images/coffee_shop.png' %}" alt="Интерьер">
-    <div class="card-title">Уютная атмосфера</div>
-    <div class="card-desc">Тёплые лампы, полки с книгами и тихая музыка — приходите остаться подольше.</div>
-    <span class="badge-price">—</span>
-    <button class="btn btn-coffee btn-add">В меню</button>
-  </div>
+    <!-- Левая колонка: большая картинка -->
+    <div class="col-md-6 mb-4">
+        <div class="coffee-shop-frame" style="border-radius:12px; overflow:hidden;">
+            <img src="{% static 'images/coffee_shop.png' %}"
+                 alt="Кофейня"
+                 class="img-fluid"
+                 style="width:100%; height:380px; object-fit:cover;">
+        </div>
+    </div>
 
-  <div class="card product-card" data-id="cheesecake" data-name="Чизкейк" data-price="200" data-image="{% static 'images/cheesecake.png' %}">
-    <img src="{% static 'images/cheesecake.png' %}" alt="Чизкейк">
-    <div class="card-title">Чизкейк</div>
-    <div class="card-desc">Домашний чизкейк — нежность и сливочная текстура, отлично с латте.</div>
-    <span class="badge-price">200 ₽</span>
-    <button class="btn btn-coffee btn-add">Купить</button>
-  </div>
+    <!-- Правая колонка: рекомендуемые товары -->
+    <div class="col-md-6 mb-4">
+        <h4 class="mb-3">Мы рекомендуем</h4>
+
+        <div class="recommended" style="display:flex; gap:12px; overflow-x:auto; padding-bottom:6px;">
+
+            {% if recommended %}
+                {% for r in recommended %}
+                    <div class="product-card"
+                         style="min-width:190px; flex:0 0 auto; border:1px solid #eee;
+                                border-radius:10px; background:#fff7f0; padding:8px; transition:transform 0.2s;">
+
+                        <div style="height:120px; overflow:hidden; border-radius:8px;">
+                            <img src="{{ r.image_url }}" alt="{{ r.name }}"
+                                 style="width:100%; height:100%; object-fit:cover;">
+                        </div>
+
+                        <div class="card-body p-2">
+                            <div class="fw-bold" style="font-size:0.95rem;">{{ r.name }}</div>
+                            <div class="text-muted" style="font-size:0.85rem;">
+                                {{ r.description|truncatewords:10 }}
+                            </div>
+
+                            <div class="mt-2 d-flex justify-content-between align-items-center">
+                                <span class="fw-bold">{{ r.price }} ₽</span>
+                                <a href="{% url 'product_detail' r.slug %}"
+                                   class="btn btn-sm btn-outline-secondary">
+                                    Подробнее
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                {% endfor %}
+            {% else %}
+                <div class="alert alert-light">Рекомендованных товаров пока нет.</div>
+            {% endif %}
+
+        </div>
+    </div>
+
 </div>
+
+<!-- Фишки кофейни с иконками и анимацией -->
+<div class="mt-5 p-4 rounded shadow-sm" style="background:#f9f6f2;">
+    <h3 class="text-center mb-4">Почему гости возвращаются к нам снова и снова</h3>
+
+    <div class="row text-center g-4">
+
+        <div class="col-md-4">
+            <div class="feature-card p-3 rounded" style="background:#fff7f0; transition: transform 0.3s, box-shadow 0.3s;">
+                <h5>☕ Честный кофе</h5>
+                <p class="text-muted small">
+                    Только свежие зёрна и ручная обжарка. Каждая чашка — как произведение искусства.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card p-3 rounded" style="background:#fff7f0; transition: transform 0.3s, box-shadow 0.3s;">
+                <h5>📚 Кофе и книги</h5>
+                <p class="text-muted small">
+                    Уютная атмосфера для работы, чтения или отдыха. Книги доступны каждому гостю.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="feature-card p-3 rounded" style="background:#fff7f0; transition: transform 0.3s, box-shadow 0.3s;">
+                <h5>💸 Доступные цены</h5>
+                <p class="text-muted small">
+                    Одни из самых приятных цен в центре Москвы, чтобы хороший кофе был доступен каждый день.
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <hr class="my-4">
+
+    <div class="text-center">
+        <p class="mb-2 fw-bold">
+            Кофе и Книги — место для вдохновения, тепла и уютного отдыха.
+        </p>
+        <p class="text-muted mb-0">
+            Заходите на быстрый кофе по дороге или оставайтесь на пару часов — мы всегда рады вам!
+        </p>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const container = document.querySelector('.recommended');
+    if (!container) return;
+
+    container.addEventListener('wheel', function(e){
+        if (Math.abs(e.deltaX) > 0) return;
+        e.preventDefault();
+        container.scrollLeft += e.deltaY;
+    });
+
+    // Hover animation для фишек
+    const features = document.querySelectorAll('.feature-card');
+    features.forEach(f => {
+        f.addEventListener('mouseenter', () => {
+            f.style.transform = 'translateY(-5px)';
+            f.style.boxShadow = '0 8px 20px rgba(0,0,0,0.15)';
+        });
+        f.addEventListener('mouseleave', () => {
+            f.style.transform = 'translateY(0)';
+            f.style.boxShadow = 'none';
+        });
+    });
+});
+</script>
+
 {% endblock %}

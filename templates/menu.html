@@ -4,52 +4,51 @@
 {% block title %}Меню | Кофейня{% endblock %}
 
 {% block content %}
-<h2 class="mb-4">Меню кофейни</h2>
+<h2 class="mb-4">Меню нашей кофейни</h2>
 
 <div class="products-grid">
-  <!-- Латте -->
-  <div class="card product-card" data-id="latte" data-name="Латте" data-price="160" data-image="{% static 'images/coffee_latte.png' %}">
-    <img src="{% static 'images/coffee_latte.png' %}" alt="Латте">
-    <div class="card-title">Латте</div>
-    <div class="card-desc">Нежный латте с бархатистой пенкой.</div>
-    <span class="badge-price">160 ₽</span>
-    <button class="btn btn-coffee btn-add">Купить</button>
-  </div>
+  {% for item in products %}
+    <div class="product-card">
+      <div class="img-wrap">
+        <img src="{{ item.image_url }}" alt="{{ item.name }}">
+      </div>
 
-  <!-- Эспрессо -->
-  <div class="card product-card" data-id="espresso" data-name="Эспрессо" data-price="120" data-image="{% static 'images/coffee_espresso.png' %}">
-    <img src="{% static 'images/coffee_espresso.png' %}" alt="Эспрессо">
-    <div class="card-title">Эспрессо</div>
-    <div class="card-desc">Крепкий и ароматный. Классический вкус</div>
-    <span class="badge-price">120 ₽</span>
-    <button class="btn btn-coffee btn-add">Купить</button>
-  </div>
+      <div class="card-body">
+        <div class="card-title">{{ item.name }}</div>
+        <p class="card-desc">{{ item.description|truncatewords:14 }}</p>
 
-  <!-- Капучино -->
-  <div class="card product-card" data-id="capp" data-name="Капучино" data-price="150" data-image="{% static 'images/coffee_capp.png' %}">
-    <img src="{% static 'images/coffee_capp.png' %}" alt="Капучино">
-    <div class="card-title">Капучино</div>
-    <div class="card-desc">Идеальный капучино с кремовой пенкой.</div>
-    <span class="badge-price">150 ₽</span>
-    <button class="btn btn-coffee btn-add">Купить</button>
-  </div>
+        <div class="rating">
+          {% for i in "12345" %}
+            {% if forloop.counter <= item.average_rating_val %}
+              ⭐
+            {% else %}
+              ☆
+            {% endif %}
+          {% endfor %}
+          <span class="rating-count">({{ item.reviews_count_val }})</span>
+        </div>
 
-  <!-- Американо -->
-  <div class="card product-card" data-id="americano" data-name="Американо" data-price="130" data-image="{% static 'images/coffee_americano.png' %}">
-    <img src="{% static 'images/coffee_americano.png' %}" alt="Американо">
-    <div class="card-title">Американо</div>
-    <div class="card-desc">Классический бодрящий американо.</div>
-    <span class="badge-price">130 ₽</span>
-    <button class="btn btn-coffee btn-add">Купить</button>
-  </div>
+        <div class="card-meta">
+          <span class="badge-price">{{ item.price }} ₽</span>
+          <a href="{% url 'product_detail' item.slug %}" class="btn btn-coffee btn-sm">Подробнее</a>
+        </div>
 
-  <!-- Чизкейк -->
-  <div class="card product-card" data-id="cheesecake" data-name="Чизкейк" data-price="200" data-image="{% static 'images/cheesecake.png' %}">
-    <img src="{% static 'images/cheesecake.png' %}" alt="Чизкейк">
-    <div class="card-title">Чизкейк</div>
-    <div class="card-desc">Домашний чизкейк к кофе.</div>
-    <span class="badge-price">200 ₽</span>
-    <button class="btn btn-coffee btn-add">Купить</button>
-  </div>
+        {% comment %}
+          Кнопка "Оставить отзыв" показываем только если пользователь купил товар
+          (если в views вы передаёте purchased_ids).
+        {% endcomment %}
+        {% if user.is_authenticated and item.id in purchased_ids %}
+          <a href="{% url 'product_detail' item.slug %}" class="btn btn-outline-secondary btn-sm mt-2">Оставить отзыв</a>
+        {% endif %}
+
+        {% comment %} Если цена равна 0 — блокируем добавление в корзину (например, чтобы нельзя было "купить кофейню"). {% endcomment %}
+        {% if item.price and item.price > 0 %}
+          <a href="{% url 'cart_add' item.slug %}" class="btn btn-coffee add-btn mt-2">Добавить в корзину</a>
+        {% endif %}
+      </div>
+    </div>
+  {% empty %}
+    <p>Товары отсутствуют.</p>
+  {% endfor %}
 </div>
 {% endblock %}

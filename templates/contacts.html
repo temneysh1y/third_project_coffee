@@ -5,19 +5,21 @@
 
 {% block content %}
 <div class="row gy-4">
-  <!-- Контактная информация -->
+
+  <!-- Левая колонка: контакты и соцсети -->
   <div class="col-md-6">
     <div class="card shadow-sm p-4">
       <h2 class="mb-3">Свяжитесь с нами</h2>
+
       <p><strong>📍 Адрес:</strong> 121609, Москва, ул. Осенняя, д. 11</p>
       <p>
         <strong>📞 Телефон:</strong> +7 (495) 781 16-90
         &nbsp;|&nbsp;
-        <a href="https://t.me/coffeebooks" target="_blank" class="text-decoration-none">
+        <a href="https://t.me/LebedevLive" target="_blank" class="text-decoration-none">
           <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" width="20"> Telegram
         </a>
         &nbsp;|&nbsp;
-        <a href="https://vk.com/coffeebooks" target="_blank" class="text-decoration-none">
+        <a href="https://vk.com/coffeecult" target="_blank" class="text-decoration-none">
           <img src="https://cdn-icons-png.flaticon.com/512/145/145813.png" width="20"> VK
         </a>
       </p>
@@ -47,35 +49,37 @@
 
       <h5>Мы в соцсетях</h5>
       <div class="d-flex gap-3 mt-2">
-        <a href="https://www.facebook.com/coffeebooks" target="_blank">
+        <a href="https://www.facebook.com/coffeecult" target="_blank">
           <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" width="32">
         </a>
-        <a href="https://www.instagram.com/coffeebooks" target="_blank">
+        <a href="https://www.instagram.com/coffeecult" target="_blank">
           <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" width="32">
         </a>
-        <a href="https://t.me/coffeebooks" target="_blank">
+        <a href="https://t.me/LebedevLive" target="_blank">
           <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" width="32">
         </a>
-        <a href="https://vk.com/coffeebooks" target="_blank">
+        <a href="https://vk.com/coffeecult" target="_blank">
           <img src="https://cdn-icons-png.flaticon.com/512/145/145813.png" width="32">
         </a>
       </div>
     </div>
   </div>
 
-  <!-- Карта -->
+  <!-- Правая колонка: карта и маршруты -->
   <div class="col-md-6">
     <div class="card shadow-sm p-3">
       <h5>Мы на карте</h5>
       <div class="ratio ratio-16x9 mb-3">
-        <iframe
-          src="https://www.google.com/maps?q=121609+Москва+ул.+Осенняя+11&output=embed"
-          style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        <iframe src="https://www.google.com/maps?q=121609+Москва+ул.+Осенняя+11&output=embed" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
       </div>
-      <p class="text-muted small">
-        Возьмите отличный кофе и найдите своё уютное место с книжкой.
-      </p>
+      <p class="text-muted small mb-2">Возьмите отличный кофе и найдите своё уютное место с книжкой.</p>
+
+      <div class="d-flex gap-2">
+        <a href="https://yandex.ru/maps/?rtext=~121609%20Москва,%20ул.%20Осенняя,%2011" target="_blank" class="btn btn-outline-secondary btn-sm">Маршрут в Яндекс.Картах</a>
+        <a href="https://www.google.com/maps/dir/?api=1&destination=121609+Москва+ул.+Осенняя+11" target="_blank" class="btn btn-outline-secondary btn-sm">Маршрут в Google Maps</a>
+      </div>
     </div>
   </div>
+
 </div>
 {% endblock %}

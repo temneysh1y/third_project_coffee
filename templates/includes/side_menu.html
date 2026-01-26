@@ -1,0 +1,29 @@
+{% load static %}
+<aside id="sidebar" class="sidebar" role="navigation" aria-label="Main sidebar">
+  <div class="brand">
+    <img src="{% static 'images/coffee_shop.png' %}" alt="Кофе и Книги" class="logo">
+    <div>
+      <div class="title">Кофе и Книги</div>
+      <div class="subtitle">Уют & кофе</div>
+    </div>
+  </div>
+
+  <nav>
+    <a class="nav-link" href="{% url 'index' %}">🏠 Главная</a>
+    <a class="nav-link" href="{% url 'menu' %}">☕ Меню</a>
+    <a class="nav-link" href="{% url 'about' %}">📖 О нас</a>
+    <a class="nav-link" href="{% url 'contacts' %}">📍 Контакты</a>
+    <a class="nav-link" href="{% url 'game' %}">🎮 Игра</a>
+    <a class="nav-link" href="{% url 'cart' %}">🛒 Корзина</a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    {% if user.is_authenticated %}
+      <a class="btn btn-outline-primary w-100 mb-2" href="{% url 'profile' %}">Личный кабинет</a>
+      <a class="btn btn-light w-100" href="{% url 'logout' %}">Выйти</a>
+    {% else %}
+      <a class="btn btn-light w-100 mb-2" href="{% url 'login' %}">Войти</a>
+      <a class="btn btn-outline-primary w-100" href="{% url 'register' %}">Регистрация</a>
+    {% endif %}
+  </div>
+</aside>

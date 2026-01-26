@@ -1,17 +1,13 @@
 {% load static %}
-<header class="site-header py-3" style="background:#6f4e37;color:#fff;">
-  <div class="container d-flex align-items-center justify-content-between">
-    <div class="d-flex align-items-center gap-3">
-      <img src="{% static 'images/coffee_shop.png' %}" alt="logo" style="width:56px;height:56px;border-radius:8px;object-fit:cover;box-shadow:0 6px 12px rgba(0,0,0,0.12);">
-      <div>
-        <div class="brand-title" style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:700;">Кофейня «Кофе и Книги»</div>
-        <div style="font-size:0.85rem;opacity:0.95">Уют, кофе и хорошие книги</div>
-      </div>
-    </div>
+<header class="site-header">
+  <div class="brand-compact">
+    <img src="{% static 'images/coffee_shop.png' %}" alt="logo" width="40" height="40" style="border-radius:8px;object-fit:cover;">
+    <div class="header-title">Кофейня «Кофе и Книги»</div>
+  </div>
 
-    <div>
-      <a class="btn btn-outline-light btn-sm me-2" href="{% url 'menu' %}">Меню</a>
-      <button class="btn btn-light btn-sm" id="openCartBtnTop" type="button" onclick="openCart()">🛒 <span id="cartCountBadgeTop" style="color:#6f4e37;font-weight:700;margin-left:6px;">0</span></button>
-    </div>
+  <div class="header-actions d-flex align-items-center">
+    <a class="me-3 text-muted" href="{% url 'menu' %}">Меню</a>
+    <a class="me-3 text-muted" href="{% url 'contacts' %}">Контакты</a>
+    <a class="btn btn-coffee btn-wide" href="{% url 'menu' %}">Заказать</a>
   </div>
 </header>

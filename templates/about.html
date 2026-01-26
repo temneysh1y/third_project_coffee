@@ -5,31 +5,76 @@
 
 {% block content %}
 <div class="d-flex justify-content-center my-5">
-  <div class="card shadow-sm p-4" style="max-width:700px; width:100%; border-radius:12px;">
-    <h2 class="text-center mb-3">О нашей кофейне</h2>
-    <p class="text-center text-muted mb-4">
-      Мы создали “Кофе и Книги” как место, где можно насладиться вкусом жизни. <br>
-      Каждый наш напиток приготовлен с любовью, а каждая книга ждёт своего читателя.
-    </p>
-    <div class="text-center mb-4">
-      <img src="https://cdn-icons-png.flaticon.com/512/1030/1030319.png" 
-           width="120" class="rounded shadow-sm">
-    </div>
-    <hr class="my-4">
-    <h5 class="text-center mb-3">Следите за нами в соцсетях</h5>
-    <div class="d-flex justify-content-center gap-4">
-      <a href="https://www.facebook.com/coffeebooks" target="_blank">
-        <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" width="32">
-      </a>
-      <a href="https://www.instagram.com/coffeebooks" target="_blank">
-        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" width="32">
-      </a>
-      <a href="https://t.me/coffeebooks" target="_blank">
-        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" width="32">
-      </a>
-      <a href="https://vk.com/coffeebooks" target="_blank">
-        <img src="https://cdn-icons-png.flaticon.com/512/145/145813.png" width="32">
-      </a>
+  <div class="card shadow-sm p-4" style="max-width:900px; width:100%; border-radius:12px;">
+    <div class="row">
+      <div class="col-md-6 text-center">
+        <h2 class="mb-3">О нашей кофейне</h2>
+        <p class="text-muted mb-3">Мы создали “Кофе и Книги” как место, где можно насладиться вкусом жизни. Каждый напиток приготовлен с любовью.</p>
+        <img src="{% static 'images/coffee_shop.png' %}" width="160" class="rounded shadow-sm mb-3" alt="Кофейня">
+        <p class="small text-muted">Режим работы: ежедневно с 8:00 до 22:00</p>
+
+        <!-- Карты с иконками -->
+        <div class="d-flex justify-content-center gap-3 mb-3">
+          <a href="https://yandex.ru/maps/?text=121609%20Москва%20ул.%20Осенняя%2011" target="_blank" title="Яндекс Карты">
+            <img src="https://cdn-icons-png.flaticon.com/512/684/684908.png" alt="Яндекс Карты" width="32">
+          </a>
+          <a href="https://www.google.com/maps?q=121609+Москва+ул.+Осенняя+11" target="_blank" title="Google Maps">
+            <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Google Maps" width="32">
+          </a>
+        </div>
+
+        <!-- Соцсети с иконками -->
+        <div class="d-flex justify-content-center gap-3 mt-2">
+          <a href="https://t.me/LebedevLive" target="_blank" title="Telegram">
+            <img src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" alt="Telegram" width="32">
+          </a>
+          <a href="https://vk.com/coffeecult" target="_blank" title="VK">
+            <img src="https://cdn-icons-png.flaticon.com/512/145/145813.png" alt="VK" width="32">
+          </a>
+          <a href="https://instagram.com/" target="_blank" title="Instagram">
+            <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" width="32">
+          </a>
+          <a href="https://www.facebook.com/" target="_blank" title="Facebook">
+            <img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" width="32">
+          </a>
+        </div>
+
+      </div>
+
+      <div class="col-md-6">
+        <h5 class="text-center mb-3">Оставьте отзыв о кофейне</h5>
+
+        {% if user.is_authenticated %}
+          {% if can_review %}
+            <form method="post" class="mb-4">
+              {% csrf_token %}
+              {{ form.as_p }}
+              <div class="text-center">
+                <button class="btn btn-coffee" type="submit">Отправить отзыв</button>
+              </div>
+            </form>
+          {% else %}
+            <p class="text-center text-muted">Чтобы оставить отзыв, нужно сделать хотя бы один заказ.</p>
+          {% endif %}
+        {% else %}
+          <p class="text-center text-muted">Чтобы оставить отзыв, <a href="{% url 'login' %}?next={{ request.path }}">войдите</a> или <a href="{% url 'register' %}">зарегистрируйтесь</a>.</p>
+        {% endif %}
+
+        <hr>
+
+        <h6>Отзывы о кофейне</h6>
+        <div class="mt-3">
+          {% for rev in cafe_reviews %}
+            <div class="border p-2 mb-2" style="border-radius:8px; background:#f9f6f2;">
+              <div class="fw-bold">{{ rev.user.username }} — {{ rev.rating }}/5</div>
+              <div class="small text-muted">{{ rev.created_at|date:"d.m.Y H:i" }}</div>
+              <div>{{ rev.text }}</div>
+            </div>
+          {% empty %}
+            <p class="text-muted">Пока нет отзывов о нашей кофейне.</p>
+          {% endfor %}
+        </div>
+      </div>
     </div>
   </div>
 </div>
